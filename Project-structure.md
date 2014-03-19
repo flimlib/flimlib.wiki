@@ -1,7 +1,5 @@
 SLIM-Curve-related code is currently split into several repositories, at least three of which will be merged (see issues [#11](https://github.com/slim-curve/slim-curve/issues/11), [#12](https://github.com/slim-curve/slim-curve/issues/12), [#13](https://github.com/slim-curve/slim-curve/issues/13)).
 
-The current repositories are:
-
 ## [slim-curve/slim-curve](https://github.com/slim-curve/slim-curve)
 
 *   Main project C code
