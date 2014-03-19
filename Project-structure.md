@@ -55,4 +55,4 @@ There will probably be improvements needed to the NAR plugin (which is responsib
 *   Code for loading native libraries out of JAR & NAR files
 *   See [slim-plugin issue #43](https://github.com/slim-curve/slim-plugin/issues/43)
 
-The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR/NAR files. Native code doesn't need it, but the ImageJ SLIM Curve plugin does, in order to access SLIM Curve.
+The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR/NAR files. Native code doesn't need it, but the ImageJ SLIM Curve plugin uses it to access SLIM Curve.
