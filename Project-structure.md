@@ -14,24 +14,28 @@ The `slim-curve` repository houses the main C library of curve fitting algorithm
 ## [slim-curve/slim-curve-java](https://github.com/slim-curve/slim-curve-java)
 
 *   Java code for calling SLIM Curve via JNI (formerly JNA)
-*   See issues [#12](https://github.com/slim-curve/slim-curve/issues/12) and [#18](https://github.com/slim-curve/slim-curve/issues/18)
+*   To merge into `slim-curve/slim-curve`;
+    see issues [#12](https://github.com/slim-curve/slim-curve/issues/12) and [#18](https://github.com/slim-curve/slim-curve/issues/18)
 
 ## [slim-curve/slim-curve-java-test](https://github.com/slim-curve/slim-curve-java-test)
 
 *   Code for testing SLIM Curve-java
 *   Has both manual tests and unit tests
-*   See issue [#13](https://github.com/slim-curve/slim-curve/issues/13)
+*   To merge into `slim-curve/slim-curve`;
+    see issue [#13](https://github.com/slim-curve/slim-curve/issues/13)
 
 ## [slim-curve/slim-curve-test](https://github.com/slim-curve/slim-curve-test)
 
 *   C code for testing the SLIM Curve package
 *   Replicates core SLIM Curve source code
-*   See issue [#11](https://github.com/slim-curve/slim-curve/issues/11)
+*   To merge into `slim-curve/slim-curve`;
+    see issue [#11](https://github.com/slim-curve/slim-curve/issues/11)
 
 ## [slim-curve/curve-fitter](https://github.com/slim-curve/curve-fitter)
 
 *   Curve fitting Java library; supports multiple different fitting libraries, one of which being SLIM Curve (via JNA; not using `slim-curve-java` currently)
-*   See issue [#19](https://github.com/slim-curve/slim-curve/issues/19)
+*   To be eliminated;
+    see issue [#19](https://github.com/slim-curve/slim-curve/issues/19)
 
 The idea of the `curve-fitter` project was that it made the fitting algorithms pluggable. So you could use SLIM Curve, but alternately could use a pure-Java routine such as the LMA library that SLIM Plotter uses. Our current thinking is to eliminate this layer, instead relying completely on SLIM Curve as the fitting code we rely upon. Reasoning: there is a burden to maintaining this extra "fitter-agnostic" layer, in that it instills an increased level of inflexibility to the API. I.e.: every time a new feature is added to SLIM Curve, the `curve-fitter` library must be updated to expose API corresponding to that new feature; and then none of the other fitter implementations (e.g., LMA) necessarily provide that feature so then you're throwing `UnsupportedOperationException` or graying out UI controls and so on. It's more work for very little benefit. So in the long term, we plan to phase out the `curve-fitter` component completely.
 
