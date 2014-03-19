@@ -39,6 +39,22 @@ The idea of the `curve-fitter` project was that it made the fitting algorithms p
 
 *   [SLIM Curve plugin for ImageJ](http://fiji.sc/SLIM_Curve)
 *   See [its list of issues](https://github.com/slim-curve/slim-plugin/issues)
+*   In particular, see [slim-plugin issue #44](https://github.com/slim-curve/slim-plugin/issues/44)
+
+## TRI2
+
+*   "Time Resolved Imaging" application for Windows, developed at the Gray Institute
+*   Much of SLIM Curve's code was derived from work originally done as part of TRI2
+*   See also [Paul Barber software](http://users.ox.ac.uk/~raob0009/software.html)
+    and the [TRI2 website](https://www.assembla.com/spaces/ATD_TRI/wiki)
+
+Some eventual future goals:
+*   Proper headless batch processing
+*   Eliminate dependency on LabWindows
+    *   Would facilitate open sourcing the code
+    *   Would facilitate support for non-Windows platforms
+*   Would be nice to have continuous integration, perhaps on the ImageJ Jenkins
+*   Could mirror the SVN repository to a Git repository painlessly, using Jenkins
 
 ## [uw-loci/slim-plotter](https://github.com/uw-loci/slim-plotter)
 *   LOCI's old [SLIM Plotter](http://loci.wisc.edu/software/slim-plotteR) program
