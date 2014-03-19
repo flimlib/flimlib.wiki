@@ -33,6 +33,7 @@ The current repositories are:
 
 7.  [slim-curve/slim-plugin](https://github.com/slim-curve/slim-plugin)
     *   [SLIM Curve plugin for ImageJ](http://fiji.sc/SLIM_Curve)
+    *   See [its list of issues](https://github.com/slim-curve/slim-plugin/issues)
 
 8.  [uw-loci/slim-plotter](https://github.com/uw-loci/slim-plotter)
     *   LOCI's old [SLIM Plotter](http://loci.wisc.edu/software/slim-plotteR) program
