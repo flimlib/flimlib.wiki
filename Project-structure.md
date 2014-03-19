@@ -53,5 +53,6 @@ There will probably be improvements needed to the NAR plugin (which is responsib
 ## [scijava/native-lib-loader](https://github.com/scijava/native-lib-loader)
 
 *   Code for loading native libraries out of JAR & NAR files
+*   See [slim-plugin issue #43](https://github.com/slim-curve/slim-plugin/issues/43)
 
-The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR/NAR files. Native code doesn't need it, but the ImageJ SLIM Curve plugin does, in order to access SLIM Curve. However, there is another way of doing it: we could provide the native libraries directly on the update site without packing them into NARs at all. It is worth investigating the pros and cons of these two approaches and deciding which one is more logical for the project, and for ImageJ2 in general as time goes on.
+The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR/NAR files. Native code doesn't need it, but the ImageJ SLIM Curve plugin does, in order to access SLIM Curve.
