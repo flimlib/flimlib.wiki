@@ -1,4 +1,4 @@
-SLIM-Curve-related code is currently split into several repositories, at least three of which will be merged (see issues [#11](https://github.com/slim-curve/slim-curve/issues/11), [#12](https://github.com/slim-curve/slim-curve/issues/12), [#13](https://github.com/slim-curve/slim-curve/issues/13)).
+SLIM-Curve-related code is currently split into several repositories, at least two of which will be merged (see issues [#11](https://github.com/slim-curve/slim-curve/issues/11), [#13](https://github.com/slim-curve/slim-curve/issues/13)).
 
 ## [slim-curve/slim-curve](https://github.com/slim-curve/slim-curve)
 
