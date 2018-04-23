@@ -21,13 +21,6 @@ The `slim-curve` repository houses the main C library of curve fitting algorithm
 *   To merge into `slim-curve/slim-curve`;
     see issue [#13](https://github.com/slim-curve/slim-curve/issues/13)
 
-### [slim-curve/slim-curve-test](https://github.com/slim-curve/slim-curve-test)
-
-*   C code for testing the SLIM Curve package
-*   Replicates core SLIM Curve source code
-*   To merge into `slim-curve/slim-curve`;
-    see issue [#11](https://github.com/slim-curve/slim-curve/issues/11)
-
 ### [slim-curve/curve-fitter](https://github.com/slim-curve/curve-fitter)
 
 *   Curve fitting Java library; supports multiple different fitting libraries, one of which being SLIM Curve (via JNA; not using `slim-curve-java` currently)
