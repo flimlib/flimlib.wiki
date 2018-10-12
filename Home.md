@@ -14,13 +14,6 @@ SLIM-Curve-related code is currently split into several repositories, at least t
 
 The `slim-curve` repository houses the main C library of curve fitting algorithms. The goal is for common mathematical routines to live fully in C, and be shared between TRI2 and the ImageJ plugin. While we have made an effort to achieve that ideal, there is still some algorithmic development going on in TRI2, which hasn't yet "trickled down" to SLIM Curve. But we can move code from TRI2 to SLIM Curve on an "as needed" basis if users request a particular feature of TRI2 within the ImageJ SLIM Curve plugin.
 
-### [slim-curve/slim-curve-java-test](https://github.com/slim-curve/slim-curve-java-test)
-
-*   Code for testing SLIM Curve-java
-*   Has both manual tests and unit tests
-*   To merge into `slim-curve/slim-curve`;
-    see issue [#13](https://github.com/slim-curve/slim-curve/issues/13)
-
 ### [slim-curve/curve-fitter](https://github.com/slim-curve/curve-fitter)
 
 *   Curve fitting Java library; supports multiple different fitting libraries, one of which being SLIM Curve (via JNA; not using `slim-curve-java` currently)
