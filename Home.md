@@ -7,10 +7,8 @@ SLIM-Curve-related code is currently split into several repositories, at least t
 *   Main project C code
 *   Standalone executable wrapper for the library
     *   depends on iniparser; embeds source code
-    *   See issue [#15](https://github.com/slim-curve/slim-curve/issues/15)
 *   Code to call SLIM Curve from MATLAB
-    *   See issue [#14](https://github.com/slim-curve/slim-curve/issues/14)
-*   Java code for calling SLIM Curve via JNI (formerly JNA)
+*   Java code for calling SLIM Curve via SWIG (formerly JNI and, before that, JNA)
 
 The `slim-curve` repository houses the main C library of curve fitting algorithms. The goal is for common mathematical routines to live fully in C, and be shared between TRI2 and the ImageJ plugin. While we have made an effort to achieve that ideal, there is still some algorithmic development going on in TRI2, which hasn't yet "trickled down" to SLIM Curve. But we can move code from TRI2 to SLIM Curve on an "as needed" basis if users request a particular feature of TRI2 within the ImageJ SLIM Curve plugin.
 
@@ -49,15 +47,9 @@ Some eventual future goals:
 *   LOCI's old [SLIM Plotter](http://loci.wisc.edu/software/slim-plotteR) program
 *   We may migrate features from SLIM Plotter into the SLIM Curve plugin for ImageJ in the future
 
-### [maven-nar/nar-maven-plugin](https://github.com/maven-nar/nar-maven-plugin)
-
-*   Maven plugin for building native C code using Maven
-
-There will probably be improvements needed to the NAR plugin (which is responsible for compiling native code using Maven) to fully support the SLIM Curve codebase. We need these NAR archives for use as dependencies for Java projects, but we also want to compile the shared libraries themselves as painlessly as possible, for consumption by other native code. So we'll have to make sure both our use cases are fulfilled.
-
 ### [scijava/native-lib-loader](https://github.com/scijava/native-lib-loader)
 
-*   Code for loading native libraries out of JAR & NAR files
+*   Code for loading native libraries out of JAR files
 *   See [slim-plugin issue #43](https://github.com/slim-curve/slim-plugin/issues/43)
 
-The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR/NAR files. Native code doesn't need it, but the ImageJ SLIM Curve plugin uses it to access SLIM Curve.
+The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR files. Native code doesn't need it, but the Java interface of SLIM Curve uses it to access the C library.
