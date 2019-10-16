@@ -1,55 +1,38 @@
-## SLIM Curve projects
+# The FLIMLib Projects
 
-SLIM-Curve-related code is currently split into several repositories, at least two of which will be merged (see issues [#11](https://github.com/slim-curve/slim-curve/issues/11), [#13](https://github.com/slim-curve/slim-curve/issues/13)).
+FLIMLib-related code is currently split into several repositories:
 
-### [slim-curve/slim-curve](https://github.com/slim-curve/slim-curve)
+### [flimlib/flimlib](https://github.com/flimlib/flimlib)
+*   Main project C code;
+*   Java code for calling FLIMLib via SWIG (formerly JNI and, before that, JNA);
+*   Standalone executable wrapper for the library;
+*   Code to call FLIMLib from MATLAB.
 
-*   Main project C code
-*   Standalone executable wrapper for the library
-    *   depends on iniparser; embeds source code
-*   Code to call SLIM Curve from MATLAB
-*   Java code for calling SLIM Curve via SWIG (formerly JNI and, before that, JNA)
+The `flimlib` repository houses the main C library of curve fitting algorithms. The goal is for common mathematical routines to live fully in C, and be shared between TRI2 and the ImageJ plugin. While we have made an effort to achieve that ideal, there is still some algorithmic development going on in TRI2, which hasn't yet "trickled down" to FLIMLib. But we can move code from TRI2 to FLIMLib on an "as needed" basis if users request a particular feature of TRI2 within the FLIMJ plugin.
 
-The `slim-curve` repository houses the main C library of curve fitting algorithms. The goal is for common mathematical routines to live fully in C, and be shared between TRI2 and the ImageJ plugin. While we have made an effort to achieve that ideal, there is still some algorithmic development going on in TRI2, which hasn't yet "trickled down" to SLIM Curve. But we can move code from TRI2 to SLIM Curve on an "as needed" basis if users request a particular feature of TRI2 within the ImageJ SLIM Curve plugin.
+### [flimlib/flimj-ops](https://github.com/flimlib/flimj-ops)
+*   Curve fitting plugin for ImageJ; supports the most used fitting functions of `flimlib`;
+*   Ops that allows fitting to be done with scripting under the ImageJ Ops framework.
 
-### [slim-curve/curve-fitter](https://github.com/slim-curve/curve-fitter)
+### [flimlib/flimj-ui](https://github.com/flimlib/flimj-ui)
+*   A GUI-equipped Fiji driven by `flimj-ops`.
 
-*   Curve fitting Java library; supports multiple different fitting libraries, one of which being SLIM Curve (via JNA; not using `slim-curve-java` currently)
-*   To be eliminated;
-    see issue [#19](https://github.com/slim-curve/slim-curve/issues/19)
+### [TRI2](https://www.assembla.com/spaces/ATD_TRI/wiki)
+*   "Time Resolved Imaging" application for Windows, developed at the Gray Institute;
+*   Much of FLIMLib's code was derived from work originally done as part of TRI2.
 
-The idea of the `curve-fitter` project was that it made the fitting algorithms pluggable. So you could use SLIM Curve, but alternately could use a pure-Java routine such as the LMA library that SLIM Plotter uses. Our current thinking is to eliminate this layer, instead relying completely on SLIM Curve as the fitting code we rely upon. Reasoning: there is a burden to maintaining this extra "fitter-agnostic" layer, in that it instills an increased level of inflexibility to the API. I.e.: every time a new feature is added to SLIM Curve, the `curve-fitter` library must be updated to expose API corresponding to that new feature; and then none of the other fitter implementations (e.g., LMA) necessarily provide that feature so then you're throwing `UnsupportedOperationException` or graying out UI controls and so on. It's more work for very little benefit. So in the long term, we plan to phase out the `curve-fitter` component completely.
-
-### [slim-curve/slim-plugin](https://github.com/slim-curve/slim-plugin)
-
-*   [SLIM Curve plugin for ImageJ](http://fiji.sc/SLIM_Curve)
-*   See [its list of issues](https://github.com/slim-curve/slim-plugin/issues)
-*   In particular, see [slim-plugin issue #44](https://github.com/slim-curve/slim-plugin/issues/44)
-
-### TRI2
-
-*   "Time Resolved Imaging" application for Windows, developed at the Gray Institute
-*   Much of SLIM Curve's code was derived from work originally done as part of TRI2
-*   See also [Paul Barber software](http://users.ox.ac.uk/~raob0009/software.html)
-    and the [TRI2 website](https://www.assembla.com/spaces/ATD_TRI/wiki)
-
-Some eventual future goals:
-*   Proper headless batch processing
-*   Eliminate dependency on LabWindows
-    *   Would facilitate open sourcing the code
-    *   Would facilitate support for non-Windows platforms
-*   Would be nice to have continuous integration, perhaps on the ImageJ Jenkins
-*   Could mirror the SVN repository to a Git repository painlessly, using Jenkins
+## Some eventual future goals:
+*   More comprehensive runtime error checking for FLIMLib function calls;
+*   Batch processing in the UI;
+*   Better visualization of fit statistics in the UI.
 
 ## Related software
 
 ### [uw-loci/slim-plotter](https://github.com/uw-loci/slim-plotter)
-*   LOCI's old [SLIM Plotter](http://loci.wisc.edu/software/slim-plotteR) program
-*   We may migrate features from SLIM Plotter into the SLIM Curve plugin for ImageJ in the future
+*   LOCI's old [SLIM Plotter](http://loci.wisc.edu/software/slim-plotteR) program.
 
 ### [scijava/native-lib-loader](https://github.com/scijava/native-lib-loader)
 
-*   Code for loading native libraries out of JAR files
-*   See [slim-plugin issue #43](https://github.com/slim-curve/slim-plugin/issues/43)
+*   Code for loading native libraries out of JAR files.
 
-The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR files. Native code doesn't need it, but the Java interface of SLIM Curve uses it to access the C library.
+The SciJava Native Lib Loader library unpacks and loads native libraries out of JAR files. Native code doesn't need it, but the Java interface of FLIMLib uses it to access the C library.
